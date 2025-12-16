@@ -1,14 +1,16 @@
-from window import Window
-from point_line import Point, Line
+from window import Window, Cell
 
 def main():
     win = Window(1600, 900)
 
-    l1 = Line(Point(0,0), Point(900,900))
-    l2 = Line(Point(900,0), Point(0, 900))
-
-    win.draw_line(l1)
-    win.draw_line(l2)
+    c1 = Cell(win)
+    c2 = Cell(win)
+    c3 = Cell(win)
+    c4 = Cell(win)
+    c1.draw(2, 2, 100, 100)
+    c2.draw(100,100, 222, 333)
+    c3.draw(222, 333, 500, 500)
+    c4.draw(500, 500, 898, 898)
 
     win.wait_for_close()
 
