@@ -1,29 +1,15 @@
-from tkinter import Tk, BOTH, Canvas
-
-class Window:
-    def __init__(self, width=640, height=480):
-        self.width = width
-        self.height = height
-        self.__root = Tk()
-        self.__canvas = Canvas(self.__root, width=self.width, height=self.height)
-        self.__canvas.pack(fill=BOTH, expand=1)
-        self.running = False
-        self.__root.protocol("WM_DELETE_WINDOW", self.close)
-
-    def redraw(self):
-        self.__root.update_idletasks()
-        self.__root.update()
-
-    def wait_for_close(self):
-        self.running = True
-        while(self.running):
-            self.redraw()
-
-    def close(self):
-        self.running = False
+from window import Window
+from point_line import Point, Line
 
 def main():
     win = Window(1600, 900)
+
+    l1 = Line(Point(0,0), Point(900,900))
+    l2 = Line(Point(900,0), Point(0, 900))
+
+    win.draw_line(l1)
+    win.draw_line(l2)
+
     win.wait_for_close()
 
 main()
