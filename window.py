@@ -49,12 +49,25 @@ class Cell:
             bottom_wall = Line(bottom_left, bottom_right)
             self.__win.draw_line(bottom_wall)
 
+    def draw_move(self, to_cell, undo=False):
+        color = "red"
+        if undo:
+            color = "aqua"
+        
+        x1 = (self.__x1 + self.__x2) / 2
+        y1 = (self.__y1 + self.__y2) / 2
+        x2 = (to_cell.__x1 + to_cell.__x2) / 2
+        y2 = (to_cell.__y1 + to_cell.__y2) / 2
+        start = Point(x1, y1)
+        end = Point(x2, y2)
+        self.__win.draw_line(Line(start, end), fill_color=color)
+
 class Window:
     def __init__(self, width=640, height=480):
         self.width = width
         self.height = height
         self.__root = Tk()
-        self.__canvas = Canvas(self.__root, width=self.width, height=self.height)
+        self.__canvas = Canvas(self.__root, width=self.width, height=self.height, bg="black")
         self.__canvas.pack(fill=BOTH, expand=1)
         self.running = False
         self.__root.protocol("WM_DELETE_WINDOW", self.close)
@@ -71,6 +84,6 @@ class Window:
     def close(self):
         self.running = False
 
-    def draw_line(self, line=Line(), fill_color="black"):
+    def draw_line(self, line=Line(), fill_color="white"):
         line.draw(self.__canvas, fill_color)
 
