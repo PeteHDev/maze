@@ -1,4 +1,3 @@
-import math
 from maze import Maze, Window
 
 def main():
@@ -6,11 +5,11 @@ def main():
     h = 900
     win = Window("Maze generator-solver", w, h)
 
-    cols = 16
-    rows = 9
-    cell_size_x = math.floor(w / cols)
-    cell_size_y = math.floor(h / rows)
-    grid = Maze(1, 1, cols, rows, cell_size_x, cell_size_y, win)
+    cols = (w // 100) - 2
+    rows = (h // 100) - 2
+    cell_size_x = w // (cols + 2)
+    cell_size_y = h // (rows + 2)
+    grid = Maze(cell_size_x, cell_size_y, cols, rows, cell_size_x, cell_size_y, win)
 
     win.wait_for_close()
 

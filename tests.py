@@ -14,6 +14,10 @@ class Tests(unittest.TestCase):
             len(m1._Maze__cells[0]),
             num_rows,
         )
+    def test_maze_break_entrance_and_exit(self):
+        m1 = Maze(0, 0, 3, 3, 10, 10)
+        self.assertFalse(m1._Maze__cells[0][0].has_top_wall)
+        self.assertFalse(m1._Maze__cells[2][2].has_bottom_wall)
 
 if __name__ == "__main__":
     unittest.main()

@@ -39,18 +39,30 @@ class Cell:
         bottom_right = Point(self.__x2, self.__y2)
         if self.__win == None:
             return
+        
+        left_wall = Line(top_left, bottom_left)
         if self.has_left_wall:
-            left_wall = Line(top_left, bottom_left)
             self.__win.draw_line(left_wall)
+        else:
+            self.__win.draw_line(left_wall, "black")
+        
+        right_wall = Line(top_right, bottom_right)
         if self.has_right_wall:
-            right_wall = Line(top_right, bottom_right)
             self.__win.draw_line(right_wall)
+        else:
+            self.__win.draw_line(right_wall, "black")
+        
+        top_wall = Line(top_left, top_right)
         if self.has_top_wall:
-            top_wall = Line(top_left, top_right)
             self.__win.draw_line(top_wall)
+        else:
+            self.__win.draw_line(top_wall, "black")
+
+        bottom_wall = Line(bottom_left, bottom_right)
         if self.has_bottom_wall:
-            bottom_wall = Line(bottom_left, bottom_right)
             self.__win.draw_line(bottom_wall)
+        else:
+            self.__win.draw_line(bottom_wall, "black")
 
     def draw_move(self, to_cell, undo=False):
         color = "red"
@@ -111,6 +123,7 @@ class Maze:
         self.win = win
         self.__cells = []
         self.__create_cells()
+        self.__break_entrance_and_exit()
 
     def __create_cells(self):
         self.__cells = [
@@ -131,4 +144,10 @@ class Maze:
     def __animate(self):
         self.win.redraw()
         time.sleep(0.001)
+
+    def __break_entrance_and_exit(self):
+        self.__cells[0][0].has_top_wall = False
+        self.__draw_cell(0, 0)
+        self.__cells[self.num_cols - 1][self.num_rows - 1].has_bottom_wall = False
+        self.__draw_cell(self.num_cols - 1, self.num_rows - 1)
 
