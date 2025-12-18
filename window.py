@@ -1,3 +1,4 @@
+import time
 from tkinter import Tk, BOTH, Canvas
 
 class Point:
@@ -63,10 +64,11 @@ class Cell:
         self.__win.draw_line(Line(start, end), fill_color=color)
 
 class Window:
-    def __init__(self, width=640, height=480):
+    def __init__(self, title="Title", width=640, height=480):
         self.width = width
         self.height = height
         self.__root = Tk()
+        self.__root.title(title)
         self.__canvas = Canvas(self.__root, width=self.width, height=self.height, bg="black")
         self.__canvas.pack(fill=BOTH, expand=1)
         self.running = False
@@ -86,4 +88,43 @@ class Window:
 
     def draw_line(self, line=Line(), fill_color="white"):
         line.draw(self.__canvas, fill_color)
+
+class Maze:
+    def __init__(
+            self,
+            x1,
+            y1,
+            num_cols,
+            num_rows,
+            cell_size_x,
+            cell_size_y,
+            win
+            ):
+        self.x1 = x1
+        self.y1 = y1
+        self.num_cols = num_cols
+        self.num_rows = num_rows
+        self.cell_size_x = cell_size_x
+        self.cell_size_y = cell_size_y
+        self.win = win
+        self.__cells = []
+        self.__create_cells()
+
+    def __create_cells(self):
+        self.__cells = [
+                [Cell(self.win) for j in range(0, self.num_rows)] for i in range(0, self.num_cols)
+            ]
+        for i in range(len(self.__cells)):
+            for j in range(len(self.__cells[i])):
+                self.__draw_cell(i, j)
+
+    def __draw_cell(self, i, j):
+        x = self.x1 + self.cell_size_x*i
+        y = self.y1 + self.cell_size_y*j
+        self.__cells[i][j].draw(x, y, x + self.cell_size_x, y + self.cell_size_y)
+        self.__animate()
+
+    def __animate(self):
+        self.win.redraw()
+        time.sleep(0.001)
 

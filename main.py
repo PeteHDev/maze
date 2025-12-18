@@ -1,20 +1,16 @@
-from window import Window, Cell
+import math
+from window import Maze, Window
 
 def main():
-    win = Window(1600, 900)
+    w = 1600
+    h = 900
+    win = Window("Maze generator-solver", w, h)
 
-    c1 = Cell(win)
-    c2 = Cell(win)
-    c3 = Cell(win)
-    c4 = Cell(win)
-    c1.draw(2, 2, 100, 100)
-    c2.draw(1111,50, 222, 333)
-    c3.draw(333, 400, 500, 500)
-    c4.draw(777, 500, 898, 898)
-
-    c1.draw_move(c2)
-    c2.draw_move(c3, True)
-    c3.draw_move(c4)
+    cols = 16
+    rows = 9
+    cell_size_x = math.floor(w / cols)
+    cell_size_y = math.floor(h / rows)
+    grid = Maze(1, 1, cols, rows, cell_size_x, cell_size_y, win)
 
     win.wait_for_close()
 
