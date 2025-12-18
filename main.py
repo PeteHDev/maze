@@ -1,5 +1,5 @@
 import math
-from window import Maze, Window
+from maze import Maze, Window
 
 def main():
     w = 1600

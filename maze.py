@@ -17,7 +17,7 @@ class Line:
         )
 
 class Cell:
-    def __init__(self, window):
+    def __init__(self, window=None):
         self.has_left_wall = True
         self.has_right_wall = True
         self.has_top_wall = True
@@ -37,6 +37,8 @@ class Cell:
         top_right = Point(self.__x2, self.__y1)
         bottom_left = Point(self.__x1, self.__y2)
         bottom_right = Point(self.__x2, self.__y2)
+        if self.__win == None:
+            return
         if self.has_left_wall:
             left_wall = Line(top_left, bottom_left)
             self.__win.draw_line(left_wall)
@@ -98,7 +100,7 @@ class Maze:
             num_rows,
             cell_size_x,
             cell_size_y,
-            win
+            win=None
             ):
         self.x1 = x1
         self.y1 = y1
@@ -119,6 +121,8 @@ class Maze:
                 self.__draw_cell(i, j)
 
     def __draw_cell(self, i, j):
+        if self.win == None:
+            return
         x = self.x1 + self.cell_size_x*i
         y = self.y1 + self.cell_size_y*j
         self.__cells[i][j].draw(x, y, x + self.cell_size_x, y + self.cell_size_y)
