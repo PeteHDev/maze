@@ -1,5 +1,10 @@
+import random
 import time
 from tkinter import Tk, BOTH, Canvas
+from enum import Enum
+
+MOVE_SECONDS = 0.05
+BUILD_SECONDS = 0.0025
 
 class Point:
     def __init__(self, x_coord=0, y_coord=0):
@@ -27,6 +32,7 @@ class Cell:
         self.__x2 = -1
         self.__y2 = -1
         self.__win = window
+        self.visited = False
 
     def draw(self, x1, y1, x2, y2):
         self.__x1 = x1
@@ -76,6 +82,11 @@ class Cell:
         start = Point(x1, y1)
         end = Point(x2, y2)
         self.__win.draw_line(Line(start, end), fill_color=color)
+        self.__animate()
+    
+    def __animate(self):
+        self.__win.redraw()
+        time.sleep(MOVE_SECONDS)
 
 class Window:
     def __init__(self, title="Title", width=640, height=480):
@@ -112,7 +123,8 @@ class Maze:
             num_rows,
             cell_size_x,
             cell_size_y,
-            win=None
+            win=None,
+            seed=None
             ):
         self.x1 = x1
         self.y1 = y1
@@ -122,8 +134,12 @@ class Maze:
         self.cell_size_y = cell_size_y
         self.win = win
         self.__cells = []
+        if seed:
+            random.seed(seed)
+
         self.__create_cells()
         self.__break_entrance_and_exit()
+        self.__break_walls_r(0, 0)
 
     def __create_cells(self):
         self.__cells = [
@@ -143,11 +159,50 @@ class Maze:
 
     def __animate(self):
         self.win.redraw()
-        time.sleep(0.001)
+        time.sleep(BUILD_SECONDS)
 
     def __break_entrance_and_exit(self):
         self.__cells[0][0].has_top_wall = False
         self.__draw_cell(0, 0)
         self.__cells[self.num_cols - 1][self.num_rows - 1].has_bottom_wall = False
         self.__draw_cell(self.num_cols - 1, self.num_rows - 1)
+
+    def __break_walls_r(self, i, j):
+        self.__cells[i][j].visited = True
+        while True:
+            adjacent_unvisited = self.__get_adjacent_unvisited(i, j)
+            if len(adjacent_unvisited) == 0:
+                self.__draw_cell(i, j)
+                return
+            next = random.choice(adjacent_unvisited)
+            self.__break_adjacent_walls(i, j, next[0], next[1])
+            self.__break_walls_r(next[0], next[1])
+    
+    def __get_adjacent_unvisited(self, i, j):
+        directions = []
+        if 0 <= i - 1 < self.num_cols and not self.__cells[i - 1][j].visited:
+            directions.append((i - 1, j))
+        if 0 <= i + 1 < self.num_cols and not self.__cells[i + 1][j].visited:
+            directions.append((i + 1, j))
+        if 0 <= j - 1 < self.num_rows and not self.__cells[i][j - 1].visited:
+            directions.append((i, j - 1))
+        if 0 <= j + 1 < self.num_rows and not self.__cells[i][j + 1].visited:
+            directions.append((i, j + 1))
+        return directions
+
+    def __break_adjacent_walls(self, i1, j1, i2, j2):
+        direction = (i2 - i1, j2 - j1)
+        match direction:
+            case (0, -1):
+                self.__cells[i1][j1].has_top_wall = False
+                self.__cells[i2][j2].has_bottom_wall = False
+            case (0, 1):
+                self.__cells[i1][j1].has_bottom_wall = False
+                self.__cells[i2][j2].has_top_wall = False
+            case (-1, 0):
+                self.__cells[i1][j1].has_left_wall = False
+                self.__cells[i2][j2].has_right_wall = False
+            case (1, 0):
+                self.__cells[i1][j1].has_right_wall = False
+                self.__cells[i2][j2].has_left_wall = False
 
