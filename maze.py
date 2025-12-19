@@ -140,6 +140,13 @@ class Maze:
         self.__create_cells()
         self.__break_entrance_and_exit()
         self.__break_walls_r(0, 0)
+        self.__reset_visited()
+
+    def __reset_visited(self):
+        for col in self.__cells:
+            for cell in col:
+                if cell.visited:
+                    cell.visited = False
 
     def __create_cells(self):
         self.__cells = [
