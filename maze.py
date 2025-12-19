@@ -175,34 +175,36 @@ class Maze:
                 self.__draw_cell(i, j)
                 return
             next = random.choice(adjacent_unvisited)
-            self.__break_adjacent_walls(i, j, next[0], next[1])
+            self.__break_adjacent_walls(i, j, next)
             self.__break_walls_r(next[0], next[1])
     
     def __get_adjacent_unvisited(self, i, j):
-        directions = []
-        if 0 <= i - 1 < self.num_cols and not self.__cells[i - 1][j].visited:
-            directions.append((i - 1, j))
-        if 0 <= i + 1 < self.num_cols and not self.__cells[i + 1][j].visited:
-            directions.append((i + 1, j))
-        if 0 <= j - 1 < self.num_rows and not self.__cells[i][j - 1].visited:
-            directions.append((i, j - 1))
-        if 0 <= j + 1 < self.num_rows and not self.__cells[i][j + 1].visited:
-            directions.append((i, j + 1))
-        return directions
+        adjacent_unvisited = []
+        if i > 0 and not self.__cells[i - 1][j].visited:
+            adjacent_unvisited.append((i - 1, j))
+        if i < self.num_cols - 1 and not self.__cells[i + 1][j].visited:
+            adjacent_unvisited.append((i + 1, j))
+        if j > 0 and not self.__cells[i][j - 1].visited:
+            adjacent_unvisited.append((i, j - 1))
+        if j < self.num_rows - 1 and not self.__cells[i][j + 1].visited:
+            adjacent_unvisited.append((i, j + 1))
+        return adjacent_unvisited
 
-    def __break_adjacent_walls(self, i1, j1, i2, j2):
-        direction = (i2 - i1, j2 - j1)
-        match direction:
-            case (0, -1):
-                self.__cells[i1][j1].has_top_wall = False
-                self.__cells[i2][j2].has_bottom_wall = False
-            case (0, 1):
-                self.__cells[i1][j1].has_bottom_wall = False
-                self.__cells[i2][j2].has_top_wall = False
-            case (-1, 0):
-                self.__cells[i1][j1].has_left_wall = False
-                self.__cells[i2][j2].has_right_wall = False
-            case (1, 0):
-                self.__cells[i1][j1].has_right_wall = False
-                self.__cells[i2][j2].has_left_wall = False
+    def __break_adjacent_walls(self, i, j, next):
+        if next[1] == j - 1:
+            self.__cells[i][j].has_top_wall = False
+            self.__cells[i][j - 1].has_bottom_wall = False
+            return
+        if next[1] == j + 1:
+            self.__cells[i][j].has_bottom_wall = False
+            self.__cells[i][j + 1].has_top_wall = False
+            return
+        if next[0] == i - 1:
+            self.__cells[i][j].has_left_wall = False
+            self.__cells[i - 1][j].has_right_wall = False
+            return
+        if next[0] == i + 1:
+            self.__cells[i][j].has_right_wall = False
+            self.__cells[i + 1][j].has_left_wall = False
+            return
 
