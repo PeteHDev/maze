@@ -9,7 +9,8 @@ def main():
     rows = (h // 100) - 2
     cell_size_x = w // (cols + 2)
     cell_size_y = h // (rows + 2)
-    grid = Maze(cell_size_x, cell_size_y, cols, rows, cell_size_x, cell_size_y, win)
+    maze = Maze(cell_size_x, cell_size_y, cols, rows, cell_size_x, cell_size_y, win)
+    maze.solve()
 
     win.wait_for_close()
 
